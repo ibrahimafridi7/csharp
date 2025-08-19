@@ -1,0 +1,32 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.5.2.0
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "RadarDashboard", "RadarDashboard", "{A4DDE7A9-C263-7B95-BF67-89A94A61E7B1}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{8D661CF2-A9BB-3E21-B7CB-7E8327953038}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RadarDashboard", "RadarDashboard\src\RadarDashboard\RadarDashboard.csproj", "{0785D4A8-799A-7137-C346-877A46C654CA}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{0785D4A8-799A-7137-C346-877A46C654CA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0785D4A8-799A-7137-C346-877A46C654CA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0785D4A8-799A-7137-C346-877A46C654CA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0785D4A8-799A-7137-C346-877A46C654CA}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{8D661CF2-A9BB-3E21-B7CB-7E8327953038} = {A4DDE7A9-C263-7B95-BF67-89A94A61E7B1}
+		{0785D4A8-799A-7137-C346-877A46C654CA} = {8D661CF2-A9BB-3E21-B7CB-7E8327953038}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {3DFE536B-661C-4052-B7D8-83A9E0A95C93}
+	EndGlobalSection
+EndGlobal

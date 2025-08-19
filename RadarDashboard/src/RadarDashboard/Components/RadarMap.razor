@@ -1,21 +1,30 @@
-@page "/radar-map"
-
 @using RadarDashboard.Models
-@inject RadarService RadarService
+@using Microsoft.AspNetCore.Components
+
+@code {
+    [Parameter]
+    public List<RadarTrack> Targets { get; set; } = new();
+}
 
 <svg class="w-full h-full" viewBox="0 0 100 100">
-    @foreach (var target in RadarService.Targets)
+    @if (Targets != null)
     {
-        <circle cx="@target.Angle" cy="@target.Distance" r="1" class="fill-current text-green-500" />
+        foreach (var target in Targets)
+        {
+            <circle cx="@target.Angle" cy="@target.Distance" r="1" class="fill-current text-green-500" />
+        }
     }
 </svg>
 
 <div class="absolute top-0 left-0 p-2">
     <h2 class="text-lg font-bold">Radar Targets</h2>
     <ul>
-        @foreach (var target in RadarService.Targets)
+        @if (Targets != null)
         {
-            <li>@($"ID: {target.Id}, Angle: {target.Angle}, Distance: {target.Distance}, Speed: {target.Speed}")</li>
+            foreach (var target in Targets)
+            {
+                <li>@($"ID: {target.Id}, Angle: {target.Angle}, Distance: {target.Distance}, Speed: {target.Speed}")</li>
+            }
         }
     </ul>
 </div>
