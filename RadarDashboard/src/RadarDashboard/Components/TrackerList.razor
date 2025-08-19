@@ -1,7 +1,10 @@
-@page "/trackerlist"
-
 @using RadarDashboard.Models
-@inject RadarService RadarService
+@using Microsoft.AspNetCore.Components
+
+@code {
+    [Parameter]
+    public List<RadarTrack> Targets { get; set; } = new();
+}
 
 <h3>Radar Targets</h3>
 
@@ -16,19 +19,22 @@
         </tr>
     </thead>
     <tbody class="bg-white divide-y divide-gray-200">
-        @foreach (var target in RadarService.Targets)
+        @if (Targets != null)
         {
-            <tr>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">@target.Id</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">@target.Angle</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">@target.Distance</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">@target.Speed</td>
-                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
-                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-sm font-medium @GetStatusClass(target)">
-                        @GetStatusText(target)
-                    </span>
-                </td>
-            </tr>
+            foreach (var target in Targets)
+            {
+                <tr>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">@target.Id</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">@target.Angle</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">@target.Distance</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">@target.Speed</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-sm font-medium @GetStatusClass(target)">
+                            @GetStatusText(target)
+                        </span>
+                    </td>
+                </tr>
+            }
         }
     </tbody>
 </table>
