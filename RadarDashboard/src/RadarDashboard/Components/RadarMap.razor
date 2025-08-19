@@ -1,0 +1,21 @@
+@page "/radar-map"
+
+@using RadarDashboard.Models
+@inject RadarService RadarService
+
+<svg class="w-full h-full" viewBox="0 0 100 100">
+    @foreach (var target in RadarService.Targets)
+    {
+        <circle cx="@target.Angle" cy="@target.Distance" r="1" class="fill-current text-green-500" />
+    }
+</svg>
+
+<div class="absolute top-0 left-0 p-2">
+    <h2 class="text-lg font-bold">Radar Targets</h2>
+    <ul>
+        @foreach (var target in RadarService.Targets)
+        {
+            <li>@($"ID: {target.Id}, Angle: {target.Angle}, Distance: {target.Distance}, Speed: {target.Speed}")</li>
+        }
+    </ul>
+</div>

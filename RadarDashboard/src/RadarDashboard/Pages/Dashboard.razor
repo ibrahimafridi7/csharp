@@ -1,0 +1,24 @@
+@page "/dashboard"
+
+@using RadarDashboard.Models
+@inject RadarService RadarService
+
+<h1 class="text-2xl font-bold mb-4">Radar Tracking Dashboard</h1>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div class="bg-white shadow rounded-lg p-4">
+        <h2 class="text-xl font-semibold mb-2">Radar Visualization</h2>
+        <RadarMap Targets="@RadarService.Targets" />
+    </div>
+    <div class="bg-white shadow rounded-lg p-4">
+        <h2 class="text-xl font-semibold mb-2">Active Targets</h2>
+        <TrackerList Targets="@RadarService.Targets" />
+    </div>
+</div>
+
+@code {
+    protected override async Task OnInitializedAsync()
+    {
+        await RadarService.StartTracking();
+    }
+}

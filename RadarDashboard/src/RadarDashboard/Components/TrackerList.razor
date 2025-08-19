@@ -1,0 +1,46 @@
+@page "/trackerlist"
+
+@using RadarDashboard.Models
+@inject RadarService RadarService
+
+<h3>Radar Targets</h3>
+
+<table class="min-w-full divide-y divide-gray-200">
+    <thead class="bg-gray-50">
+        <tr>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Id</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Angle</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Distance</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Speed</th>
+            <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Status</th>
+        </tr>
+    </thead>
+    <tbody class="bg-white divide-y divide-gray-200">
+        @foreach (var target in RadarService.Targets)
+        {
+            <tr>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">@target.Id</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">@target.Angle</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">@target.Distance</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">@target.Speed</td>
+                <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">
+                    <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-sm font-medium @GetStatusClass(target)">
+                        @GetStatusText(target)
+                    </span>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@code {
+    private string GetStatusText(RadarTrack target)
+    {
+        return target.Speed > 50 ? "Fast" : "Normal";
+    }
+
+    private string GetStatusClass(RadarTrack target)
+    {
+        return target.Speed > 50 ? "bg-red-100 text-red-800" : "bg-green-100 text-green-800";
+    }
+}
